@@ -1,0 +1,709 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>几鸡(ChinaG) - 网络接入服务配置面板与套餐指南</title><meta name="description" content="几鸡(ChinaG) 提供规范的网络路由交付与配置服务。规格明晰，即时交付，按需取用。"><meta name="keywords" content="几鸡, ChinaG, 网络配置, 订阅管理, 路由节点, 客户端协议"><meta name="robots" content="index,follow"><link rel="canonical" href="https://p-5423d51a96.31559zs.cn/"><meta property="og:type" content="website"><meta property="og:title" content="几鸡(ChinaG) - 网络接入服务配置面板与套餐指南"><meta property="og:description" content="几鸡(ChinaG) 提供规范的网络路由交付与配置服务。规格明晰，即时交付，按需取用。"><meta property="og:url" content="https://p-5423d51a96.31559zs.cn/"><meta property="og:site_name" content="几鸡(ChinaG)"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://p-5423d51a96.31559zs.cn/", "name": "几鸡(ChinaG) - 网络接入服务配置面板与套餐指南", "description": "几鸡(ChinaG) 提供规范的网络路由交付与配置服务。规格明晰，即时交付，按需取用。", "inLanguage": "zh-CN"}</script><meta name="publisher-task" content="a65e841c373c33c8cb951b18:4c0520abf348ebfa7b46a6f66eccfd47a98f285583f2f1f51fc96cc687cc13bb:a2a241e95e051933d20f"></head><body id="top"><style>
+:root {
+  --c-bg: #07111e;
+  --c-surface: #0e2038;
+  --c-card: #132a4a;
+  --c-border: #1e3d68;
+  --c-text: #e2e8f0;
+  --c-muted: #8ea3bf;
+  --c-amber: #f59e0b;
+  --c-amber-hover: #d97706;
+  --c-amber-glow: rgba(245, 158, 11, 0.15);
+  --shadow-soft: 0 16px 36px -12px rgba(2, 8, 20, 0.65), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.6;
+  padding: 0;
+}
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 首屏：左文右信息面板 */
+.hero-wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: stretch;
+  padding: 40px 0 64px;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  color: var(--c-amber);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+}
+.hero-text p.lead {
+  font-size: 17px;
+  color: var(--c-muted);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+/* 首屏内嵌锚点标签导航 */
+.hero-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.hero-anchors a {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--c-text);
+  transition: all 0.2s ease;
+}
+.hero-anchors a:hover {
+  background-color: var(--c-amber);
+  border-color: var(--c-amber);
+  color: #07111e;
+  font-weight: 600;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--c-border);
+}
+.stat-item span.num {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--c-amber);
+}
+.stat-item span.lbl {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+
+.hero-panel {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.panel-header {
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.panel-header .title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.panel-header .meta {
+  font-size: 12px;
+  color: var(--c-muted);
+  margin-top: 4px;
+}
+.status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--c-card);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+.status-name {
+  color: var(--c-text);
+  font-weight: 500;
+}
+.status-val {
+  color: var(--c-amber);
+  font-family: monospace;
+  font-size: 12px;
+}
+.panel-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-border);
+  font-size: 12px;
+  color: var(--c-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 区块通用结构 */
+.section-block {
+  margin-top: 80px;
+}
+.section-head {
+  margin-bottom: 32px;
+}
+.section-head h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+.section-head p {
+  font-size: 14px;
+  color: var(--c-muted);
+  margin-top: 6px;
+}
+
+/* 套餐阶梯式递进排列 */
+.plans-ladder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: flex-start;
+}
+.plan-card {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.plan-card:hover {
+  border-color: var(--c-amber);
+}
+.plan-step-1 {
+  margin-top: 44px;
+}
+.plan-step-2 {
+  margin-top: 18px;
+  border-color: var(--c-amber);
+  background-color: var(--c-card);
+}
+.plan-step-3 {
+  margin-top: 0px;
+}
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 28px;
+  background-color: var(--c-amber);
+  color: #07111e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.plan-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.plan-price-box {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--c-border);
+}
+.plan-price-main {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--c-amber);
+}
+.plan-price-sub {
+  font-size: 12px;
+  color: var(--c-muted);
+  margin-top: 4px;
+}
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-size: 13px;
+  color: var(--c-text);
+}
+.plan-features li {
+  position: relative;
+  padding-left: 18px;
+}
+.plan-features li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--c-amber);
+  font-size: 16px;
+  line-height: 1;
+}
+.plan-btn {
+  display: block;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  color: var(--c-text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.plan-btn.primary {
+  background-color: var(--c-amber);
+  border-color: var(--c-amber);
+  color: #07111e;
+}
+.plan-btn:hover {
+  background-color: var(--c-amber-hover);
+  border-color: var(--c-amber-hover);
+  color: #ffffff;
+}
+
+/* 使用说明网格 */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.guide-card {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.guide-index {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c-amber);
+  margin-bottom: 12px;
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: var(--c-amber-glow);
+  border-radius: 4px;
+}
+.guide-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+.guide-card p {
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+
+/* 客户端区块 */
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.client-card {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.client-card h3 {
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.client-card p {
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.client-meta {
+  font-size: 12px;
+  color: var(--c-amber);
+  font-family: monospace;
+}
+
+/* 常见问题：按主题分组展示 */
+.faq-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.faq-category {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-soft);
+}
+.faq-category-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c-amber);
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.faq-item h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.faq-item p {
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+
+/* 页脚 */
+footer {
+  margin-top: 80px;
+  padding-top: 28px;
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--c-muted);
+}
+footer a {
+  color: var(--c-text);
+}
+footer a:hover {
+  color: var(--c-amber);
+}
+
+@media (max-width: 900px) {
+  .hero-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .plans-ladder {
+    grid-template-columns: 1fr;
+  }
+  .plan-step-1, .plan-step-2, .plan-step-3 {
+    margin-top: 0;
+  }
+  .guide-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .client-grid {
+    grid-template-columns: 1fr;
+  }
+  .faq-groups {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  main {
+    padding: 20px 16px 60px;
+  }
+  .hero-text h1 {
+    font-size: 28px;
+  }
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+</style><main>
+  
+  <section class="hero-wrap">
+    <div class="hero-text">
+      <div>
+        <div class="hero-tag">几鸡(ChinaG) 路由交付服务</div>
+        <h1>几鸡(ChinaG) 节点分发与网络订阅面板</h1>
+        <p class="lead">标准网络通信配置，多协议端点自动化交付。按配额精准计费，保持客户端长效同步与即时连通。</p>
+        
+        <nav class="hero-anchors" aria-label="页面快速导航">
+          <a href="#plans">查看资费梯队</a>
+          <a href="#guide">接入使用说明</a>
+          <a href="#clients">支持客户端</a>
+          <a href="#faq">常见问题解答</a>
+        </nav>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="num">通用</span>
+          <span class="lbl">标准订阅格式输出</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">即时</span>
+          <span class="lbl">配置下发无延迟等待</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">独立</span>
+          <span class="lbl">支持自主重置与归档</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="实时交付面板摘要">
+      <div>
+        <div class="panel-header">
+          <div class="title">几鸡(ChinaG) 端点状态监视</div>
+          <div class="meta">数据流向与协议兼容矩阵</div>
+        </div>
+        <div class="status-list">
+          <div class="status-row">
+            <span class="status-name">核心协议支持</span>
+            <span class="status-val">Shadowsocks / Clash / V2</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name">订阅格式分发</span>
+            <span class="status-val">Raw Base64 / YAML Config</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name">自动轮询间隔</span>
+            <span class="status-val">60 MIN AUTO REFRESH</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name">路由分流模式</span>
+            <span class="status-val">Rule-based / Global</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <span>配置状态：稳定就绪</span>
+        <span>版本标识：CG-Core-v4</span>
+      </div>
+    </aside>
+  </section>
+
+  
+  <section class="section-block" id="plans">
+    <div class="section-head">
+      <h2>套餐方案与服务梯队</h2>
+      <p>按设备并发数与周期配额划定阶梯，按需选用合适档位。</p>
+    </div>
+
+    <div class="plans-ladder">
+      
+      <article class="plan-card plan-step-1">
+        <h3 class="plan-name">基础版</h3>
+        <div class="plan-price-box">
+          <div class="plan-price-main">¥15<small>/月</small></div>
+          <div class="plan-price-sub">按年付仅需 ¥150/年</div>
+        </div>
+        <ul class="plan-features">
+          <li>每月 100GB 基础流量</li>
+          <li>支持 3 台设备同时在线</li>
+          <li>解锁基础流媒体服务</li>
+          <li>普通线路节点池接入</li>
+          <li>标准速率工单支持</li>
+        </ul>
+        <a href="#" class="plan-btn">选择基础版</a>
+      </article>
+
+      
+      <article class="plan-card plan-step-2">
+        <span class="plan-badge">主力推荐</span>
+        <h3 class="plan-name">旗舰版</h3>
+        <div class="plan-price-box">
+          <div class="plan-price-main">¥35<small>/月</small></div>
+          <div class="plan-price-sub">按年付仅需 ¥350/年</div>
+        </div>
+        <ul class="plan-features">
+          <li>每月 300GB 极速流量</li>
+          <li>支持 5 台设备同时在线</li>
+          <li>全节点原生流媒体解锁</li>
+          <li>IPLC 专线游戏加速优化</li>
+          <li>7x24 优先工单响应服务</li>
+        </ul>
+        <a href="#" class="plan-btn primary">选择旗舰版</a>
+      </article>
+
+      
+      <article class="plan-card plan-step-3">
+        <h3 class="plan-name">团队版</h3>
+        <div class="plan-price-box">
+          <div class="plan-price-main">¥85<small>/月</small></div>
+          <div class="plan-price-sub">按年付仅需 ¥850/年</div>
+        </div>
+        <ul class="plan-features">
+          <li>每月 1000GB 充沛流量</li>
+          <li>支持 20 台设备并发接入</li>
+          <li>VIP 专属高带宽节点矩阵</li>
+          <li>支持企业定制路由规则</li>
+          <li>专属客户经理点对点支持</li>
+        </ul>
+        <a href="#" class="plan-btn">选择团队版</a>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="section-block" id="guide">
+    <div class="section-head">
+      <h2>使用说明与部署步骤</h2>
+      <p>四步完成基础连接，几鸡(ChinaG) 保证配置流程标准化。</p>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="guide-index">STEP 01</span>
+        <h3>获取专属订阅</h3>
+        <p>登录用户后台完成对应套餐的开通。系统即时生成唯一的订阅链接与加密令牌。</p>
+      </article>
+
+      <article class="guide-card">
+        <span class="guide-index">STEP 02</span>
+        <h3>挑选适配客户端</h3>
+        <p>依据所使用的系统环境，下载并安装对应的开源协议分流工具，保持核心版本更新。</p>
+      </article>
+
+      <article class="guide-card">
+        <span class="guide-index">STEP 03</span>
+        <h3>导入配置数据</h3>
+        <p>将订阅链接粘贴至软件订阅管理器中，发起手动解析与节点列表拉取。</p>
+      </article>
+
+      <article class="guide-card">
+        <span class="guide-index">STEP 04</span>
+        <h3>分流策略生效</h3>
+        <p>开启规则代理模式。根据网络访问需求自主切换地区端点或保持自动路由选择。</p>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="section-block" id="clients">
+    <div class="section-head">
+      <h2>通用客户端生态对接</h2>
+      <p>兼容多平台标准开源网络核心，用户可按系统自选软件。</p>
+    </div>
+
+    <div class="client-grid">
+      <article class="client-card">
+        <h3>Windows 平台</h3>
+        <p>支持 Clash Verge、Clash for Windows 及 v2rayN 等常见开源桌面应用，支持 TUN 虚拟网卡接管。</p>
+        <div class="client-meta">配置方式：URL 导入 / 本地配置文件</div>
+      </article>
+
+      <article class="client-card">
+        <h3>macOS / iOS 平台</h3>
+        <p>macOS 可采用 Clash Verge rev，iOS 建议配合 Shadowrocket、Surge 或 Loon 使用。</p>
+        <div class="client-meta">配置方式：一键唤醒 / 二维码扫码加载</div>
+      </article>
+
+      <article class="client-card">
+        <h3>Android / Linux 平台</h3>
+        <p>Android 推荐 Clash Meta for Android 或 sing-box；Linux 环境可直接跑命令行守护进程服务。</p>
+        <div class="client-meta">配置方式：API 订阅源 / Systemd 服务配置</div>
+      </article>
+    </div>
+  </section>
+
+  
+  <section class="section-block" id="faq">
+    <div class="section-head">
+      <h2>常见问题与技术支持</h2>
+      <p>按业务与使用场景整理的问题速查表。</p>
+    </div>
+
+    <div class="faq-groups">
+      
+      <div class="faq-category">
+        <div class="faq-category-title">订阅与账户规则</div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>几鸡(ChinaG) 订阅的计费周期如何计算？</h3>
+            <p>套餐流量自激活之日起按月循环计算。若当期配额耗尽，服务将进入限速或等待状态，直至下个周期刷新或额外追加。</p>
+          </article>
+          <article class="faq-item">
+            <h3>多台设备同时在线是否有限制？</h3>
+            <p>基础版支持 3 台设备，旗舰版支持 5 台设备，团队版支持 20 台设备。超出的连接设备将被强制下线以维持服务秩序。</p>
+          </article>
+          <article class="faq-item">
+            <h3>如何更新我的节点列表？</h3>
+            <p>在客户端软件中点击“更新订阅”或“刷新”即可获取服务器最新下发的端点数据，无需重新登录个人中心。</p>
+          </article>
+        </div>
+      </div>
+
+      
+      <div class="faq-category">
+        <div class="faq-category-title">客户端与故障排查</div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>客户端提示订阅解析失败怎么处理？</h3>
+            <p>请核查订阅链接复制是否完整。检查本机 DNS 设置是否异常，或在几鸡(ChinaG) 后台重新重置订阅密钥后再行尝试。</p>
+          </article>
+          <article class="faq-item">
+            <h3>导入节点后无法产生连通流量？</h3>
+            <p>请确认客户端系统时间与标准北京时间完全同步。时间误差超过 60 秒将导致安全握手失败。</p>
+          </article>
+          <article class="faq-item">
+            <h3>是否提供专用的官方自研客户端？</h3>
+            <p>目前几鸡(ChinaG) 专注后端路由交付与标准协议支持，建议使用生态内成熟的开源第三方客户端完成本地解析。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer>
+    <div>几鸡(ChinaG) 节点分发服务面板 © 2024. 保留所有权利。</div>
+    <div>
+      <a href="#plans">资费选择</a>  | 
+      <a href="#guide">接入指南</a>  | 
+      <a href="#faq">支持答疑</a>
+    </div>
+  </footer>
+</main><script defer src="https://blacksmoke1-cpu.github.io/jsgg/js.js" data-publisher-ad="true"></script></body></html>
